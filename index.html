@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Anak Hebat: Rumahku Bersih, Hatiku Senang!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hijau-cerah: #2ecc71;
+      --hijau-tua: #27ae60;
+      --biru-langit: #3498db;
+      --biru-muda: #e8f6ff;
+      --kuning-cerah: #f1c40f;
+      --kuning-emas: #f39c12;
+      --putih: #ffffff;
+      --merah-lembut: #e74c3c;
+      --teks-gelap: #2c3e50;
+      --bayangan: 0 8px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 65%, #A8E6CF 65%, #56AB2F 100%);
+      min-height: 100vh;
+      color: var(--teks-gelap);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .btn-anak {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* Header Kontrol Atas */
+    .top-bar {
+      width: 100%;
+      max-width: 960px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .badge-poin {
+      background: var(--kuning-cerah);
+      color: var(--teks-gelap);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      border: 3px solid var(--putih);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .kontrol-kanan {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-bulat {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px solid var(--putih);
+      background: var(--biru-langit);
+      color: var(--putih);
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #217dbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s;
+    }
+
+    .btn-bulat:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #217dbb;
+    }
+
+    .btn-bulat.off {
+      background: #95a5a6;
+      box-shadow: 0 4px 0 #7f8c8d;
+    }
+
+    /* Kontainer Utama */
+    .container {
+      width: 94%;
+      max-width: 920px;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 30px;
+      border: 6px solid var(--kuning-cerah);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.15);
+      padding: 24px 20px;
+      margin-bottom: 28px;
+      position: relative;
+      animation: muncul 0.4s ease-out;
+    }
+
+    @keyframes muncul {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .halaman {
+      display: none;
+    }
+
+    .halaman.aktif {
+      display: block;
+    }
+
+    /* Tombol Ramah Anak */
+    .btn-anak {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: 4px solid var(--putih);
+      border-radius: 25px;
+      cursor: pointer;
+      color: var(--putih);
+      text-decoration: none;
+      transition: transform 0.1s;
+      margin: 6px;
+    }
+
+    .btn-anak:active {
+      transform: translateY(4px);
+    }
+
+    .btn-hijau {
+      background: var(--hijau-cerah);
+      box-shadow: 0 6px 0 var(--hijau-tua);
+    }
+    .btn-hijau:active { box-shadow: 0 2px 0 var(--hijau-tua); }
+
+    .btn-biru {
+      background: var(--biru-langit);
+      box-shadow: 0 6px 0 #217dbb;
+    }
+    .btn-biru:active { box-shadow: 0 2px 0 #217dbb; }
+
+    .btn-kuning {
+      background: var(--kuning-cerah);
+      color: var(--teks-gelap);
+      box-shadow: 0 6px 0 var(--kuning-emas);
+    }
+    .btn-kuning:active { box-shadow: 0 2px 0 var(--kuning-emas); }
+
+    .btn-merah {
+      background: var(--merah-lembut);
+      box-shadow: 0 6px 0 #c0392b;
+    }
+
+    /* Halaman Pembuka */
+    .hero-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .tag-kelas {
+      display: inline-block;
+      background: var(--biru-muda);
+      color: var(--biru-langit);
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      border: 2px solid var(--biru-langit);
+    }
+
+    .judul-utama {
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      color: var(--hijau-tua);
+      text-shadow: 2px 2px 0 #d4efdf;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .ilustrasi-rumah {
+      max-width: 320px;
+      margin: 10px auto 20px;
+      animation: melayang 3s ease-in-out infinite;
+    }
+
+    @keyframes melayang {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Grid Menu Utama */
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .kartu-menu {
+      background: var(--putih);
+      border-radius: 24px;
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid #dfe6e9;
+      box-shadow: 0 6px 0 #dfe6e9;
+      transition: transform 0.15s;
+    }
+
+    .kartu-menu:hover { transform: translateY(-4px); }
+    .kartu-menu:active { transform: translateY(3px); }
+
+    .kartu-menu.hijau { border-color: var(--hijau-cerah); box-shadow: 0 6px 0 var(--hijau-cerah); background: #eafaf1; }
+    .kartu-menu.biru { border-color: var(--biru-langit); box-shadow: 0 6px 0 var(--biru-langit); background: #ebf5fb; }
+    .kartu-menu.kuning { border-color: var(--kuning-cerah); box-shadow: 0 6px 0 var(--kuning-emas); background: #fef9e7; }
+
+    .ikon-menu {
+      font-size: 3.4rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .kartu-menu h3 {
+      font-size: 1.3rem;
+      color: var(--teks-gelap);
+    }
+
+    /* Sub-Halaman Header */
+    .judul-bagian {
+      text-align: center;
+      font-size: 1.8rem;
+      color: var(--biru-langit);
+      margin-bottom: 16px;
+      background: var(--biru-muda);
+      padding: 10px;
+      border-radius: 18px;
+    }
+
+    /* Tujuan Pembelajaran */
+    .list-tujuan {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .list-tujuan li {
+      background: #eafaf1;
+      border-left: 8px solid var(--hijau-cerah);
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Materi Interaktif Slide */
+    .kartu-materi {
+      background: #fef9e7;
+      border: 4px solid var(--kuning-cerah);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gambar-materi {
+      font-size: 5rem;
+      margin-bottom: 12px;
+    }
+
+    .teks-materi {
+      font-size: 1.3rem;
+      line-height: 1.5;
+      font-weight: 700;
+      max-width: 650px;
+      margin-top: 8px;
+    }
+
+    .nilai-pancasila {
+      margin-top: 14px;
+      background: var(--hijau-cerah);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Video Pembelajaran */
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 5px solid var(--biru-langit);
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
+    /* Area Permainan */
+    .pilihan-game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .kotak-pilihan-gambar {
+      background: var(--putih);
+      border: 4px solid var(--biru-langit);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #217dbb;
+      transition: transform 0.1s;
+    }
+
+    .kotak-pilihan-gambar:active { transform: translateY(3px); }
+    .kotak-pilihan-gambar .emoji-besar { font-size: 4rem; display: block; margin-bottom: 8px; }
+    .kotak-pilihan-gambar p { font-size: 1.15rem; font-weight: 800; }
+
+    /* Game 2: Pilah Sampah */
+    .area-sampah {
+      text-align: center;
+      padding: 16px;
+      background: #f4f6f7;
+      border-radius: 22px;
+      margin-bottom: 16px;
+    }
+
+    .item-sampah-aktif {
+      font-size: 5rem;
+      display: inline-block;
+      background: white;
+      padding: 16px 30px;
+      border-radius: 24px;
+      border: 4px dashed var(--kuning-emas);
+      margin: 10px 0;
+    }
+
+    .tong-sampah-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tong-sampah {
+      padding: 20px 12px;
+      border-radius: 24px;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid white;
+    }
+
+    .tong-organik { background: var(--hijau-cerah); box-shadow: 0 6px 0 var(--hijau-tua); }
+    .tong-anorganik { background: var(--kuning-emas); box-shadow: 0 6px 0 #d35400; }
+
+    /* Game 3: Rumahku Bersih */
+    .kamar-berantakan {
+      background: #fcf3cf;
+      border: 4px solid var(--kuning-emas);
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .barang-berantakan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .item-kamar {
+      background: white;
+      border: 3px solid #bdc3c7;
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .item-kamar.rapi {
+      background: #d4efdf;
+      border-color: var(--hijau-cerah);
+      color: var(--hijau-tua);
+      pointer-events: none;
+    }
+
+    /* Kuis Evaluasi */
+    .opsi-kuis {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn-opsi {
+      background: var(--putih);
+      border: 4px solid var(--biru-langit);
+      border-radius: 20px;
+      padding: 14px 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 0 #217dbb;
+    }
+
+    .btn-opsi:active { transform: translateY(3px); }
+
+    .huruf-opsi {
+      background: var(--biru-langit);
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Pop-up Umpan Balik */
+    .modal-feedback {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-isi {
+      background: white;
+      border-radius: 30px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      border: 6px solid var(--kuning-cerah);
+      animation: muncul 0.25s ease-out;
+    }
+
+    .skor-akhir-besar {
+      font-size: 4.2rem;
+      font-weight: 800;
+      color: var(--hijau-tua);
+      margin: 10px 0;
+    }
+
+    .nav-bawah {
+      margin-top: 22px;
+      text-align: center;
+      border-top: 3px dashed #dfe6e9;
+      padding-top: 14px;
+    }
+
+    .status-simpan {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: #ebf5fb;
+      color: #2980b9;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bilah Atas: Bintang & Tombol Suara/Home -->
+  <div class="top-bar">
+    <div class="badge-poin" title="Total Bintang Kamu">
+      ⭐ Bintang: <span id="totalBintang">0</span>
+    </div>
+    <div class="kontrol-kanan">
+      <button class="btn-bulat" id="btnSuara" onclick="toggleSuara()" title="Hidup/Matikan Suara">🔊</button>
+      <button class="btn-bulat" onclick="bukaHalaman('hal-menu')" title="Ke Menu Utama">🏠</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="hal-pembuka" class="halaman aktif hero-box">
+      <span class="tag-kelas">Pendidikan Pancasila • Kelas 1 SD</span>
+      <h1 class="judul-utama">PETUALANGAN ANAK HEBAT:<br>RUMAHKU BERSIH, HATIKU SENANG!</h1>
+
+      <!-- Ilustrasi SVG Rumah Bersih dan Indah -->
+      <div class="ilustrasi-rumah">
+        <svg viewBox="0 0 320 220" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Matahari -->
+          <circle cx="270" cy="42" r="24" fill="#F1C40F" />
+          <circle cx="270" cy="42" r="18" fill="#F39C12" />
+          <!-- Awan -->
+          <path d="M45 55 Q45 40 60 40 Q68 28 84 34 Q98 32 102 45 Q114 47 112 58 Q110 66 95 66 L52 66 Q40 66 45 55 Z" fill="#FFFFFF"/>
+          <!-- Badan Rumah -->
+          <rect x="85" y="105" width="150" height="95" rx="10" fill="#FFF9C4" stroke="#F39C12" stroke-width="4"/>
+          <!-- Atap Rumah -->
+          <polygon points="70,110 160,42 250,110" fill="#E74C3C" stroke="#C0392B" stroke-width="4" stroke-linejoin="round"/>
+          <!-- Pintu -->
+          <rect x="142" y="142" width="36" height="58" rx="6" fill="#3498DB" stroke="#2980B9" stroke-width="3"/>
+          <circle cx="170" cy="172" r="3" fill="#F1C40F"/>
+          <!-- Jendela Kiri & Kanan -->
+          <rect x="102" y="128" width="28" height="28" rx="5" fill="#81ECEC" stroke="#00CEC9" stroke-width="3"/>
+          <rect x="190" y="128" width="28" height="28" rx="5" fill="#81ECEC" stroke="#00CEC9" stroke-width="3"/>
+          <!-- Tanaman & Bunga -->
+          <circle cx="52" cy="175" r="22" fill="#2ECC71"/>
+          <circle cx="38" cy="185" r="16" fill="#27AE60"/>
+          <circle cx="268" cy="178" r="20" fill="#2ECC71"/>
+          <circle cx="115" cy="195" r="6" fill="#FF7675"/>
+          <circle cx="205" cy="195" r="6" fill="#FD79A8"/>
+          <!-- Kilau Bersih -->
+          <text x="148" y="34" font-size="22">✨</text>
+          <text x="232" y="88" font-size="18">✨</text>
+        </svg>
+      </div>
+
+      <p style="font-size: 1.2rem; font-weight: 700; margin-bottom: 18px;">
+        Halo Anak Hebat! Ayo belajar dan bermain menjaga kebersihan rumah!
+      </p>
+
+      <button class="btn-anak btn-hijau" style="font-size: 1.5rem; padding: 16px 42px;" onclick="mulaiPetualangan()">
+        🚀 MULAI BERMAIN
+      </button>
+    </section>
+
+    <!-- 2. MENU UTAMA -->
+    <section id="hal-menu" class="halaman">
+      <h2 class="judul-bagian">🏡 MENU UTAMA PETUALANGAN</h2>
+      <p style="text-align: center; font-weight: 700; font-size: 1.1rem;">Pilih kotak di bawah ini untuk memulai!</p>
+
+      <div class="grid-menu">
+        <div class="kartu-menu biru" onclick="bukaHalaman('hal-tujuan')">
+          <span class="ikon-menu">🎯</span>
+          <h3>Tujuan Pembelajaran</h3>
+        </div>
+        <div class="kartu-menu kuning" onclick="bukaMateri(0)">
+          <span class="ikon-menu">📖</span>
+          <h3>Materi Pembelajaran</h3>
+        </div>
+        <div class="kartu-menu biru" onclick="bukaHalaman('hal-video')">
+          <span class="ikon-menu">🎬</span>
+          <h3>Video Pembelajaran</h3>
+        </div>
+        <div class="kartu-menu hijau" onclick="bukaHalaman('hal-game')">
+          <span class="ikon-menu">🎮</span>
+          <h3>Ayo Bermain!</h3>
+        </div>
+        <div class="kartu-menu kuning" onclick="mulaiKuis()">
+          <span class="ikon-menu">🏆</span>
+          <h3>Kuis Evaluasi</h3>
+        </div>
+        <div class="kartu-menu hijau" onclick="bukaHalaman('hal-profil')">
+          <span class="ikon-menu">👩‍🏫</span>
+          <h3>Profil & Panduan</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TUJUAN PEMBELAJARAN -->
+    <section id="hal-tujuan" class="halaman">
+      <h2 class="judul-bagian">🎯 TUJUAN PEMBELAJARAN</h2>
+      <p style="text-align: center; font-weight: 700; margin-bottom: 14px; font-size: 1.15rem;">
+        Setelah belajar dan bermain, kamu akan hebat dalam:
+      </p>
+      <ul class="list-tujuan">
+        <li><span>1️⃣</span> Menjelaskan pentingnya menjaga kebersihan lingkungan rumah.</li>
+        <li><span>2️⃣</span> Menyebutkan contoh kegiatan menjaga kebersihan rumah.</li>
+        <li><span>3️⃣</span> Membedakan perilaku menjaga kebersihan dan perilaku tidak menjaga kebersihan.</li>
+        <li><span>4️⃣</span> Menunjukkan sikap peduli, tanggung jawab, dan gotong royong di rumah.</li>
+      </ul>
+      <div class="nav-bawah">
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-menu')">⬅️ Kembali ke Menu</button>
+        <button class="btn-anak btn-hijau" onclick="bukaMateri(0)">Lanjut ke Materi ➡️</button>
+      </div>
+    </section>
+
+    <!-- 4. MATERI PEMBELAJARAN -->
+    <section id="hal-materi" class="halaman">
+      <h2 class="judul-bagian">📖 MATERI: RUMAHKU BERSIH</h2>
+      <div id="wadahMateri" class="kartu-materi"></div>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <button class="btn-anak btn-kuning" id="btnPrevMateri" onclick="geserMateri(-1)">⬅️ Sebelumnya</button>
+        <span id="indikatorMateri" style="font-weight: 800; font-size: 1.15rem; margin: 0 10px;">1 / 7</span>
+        <button class="btn-anak btn-hijau" id="btnNextMateri" onclick="geserMateri(1)">Selanjutnya ➡️</button>
+      </div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-menu')">🏠 Menu Utama</button>
+      </div>
+    </section>
+
+    <!-- 5. VIDEO PEMBELAJARAN -->
+    <section id="hal-video" class="halaman">
+      <h2 class="judul-bagian">🎬 VIDEO PEMBELAJARAN</h2>
+      <p style="text-align: center; font-weight: 700; margin-bottom: 12px; font-size: 1.15rem;">
+        Ayo tonton lagu dan cerita menjaga kebersihan rumah!
+      </p>
+      <div class="video-wrapper">
+        <!-- Video edukasi anak tentang kebersihan rumah (dapat diganti ID video YouTube guru) -->
+        <iframe src="https://www.youtube.com/embed/qM241H01G2I" title="Video Kebersihan Rumah Anak SD" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="nav-bawah">
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-menu')">⬅️ Kembali ke Menu</button>
+        <button class="btn-anak btn-hijau" onclick="bukaHalaman('hal-game')">🎮 Ayo Bermain!</button>
+      </div>
+    </section>
+
+    <!-- 6. MENU PILIHAN PERMAINAN -->
+    <section id="hal-game" class="halaman">
+      <h2 class="judul-bagian">🎮 AYO BERMAIN SAMBIL BELAJAR!</h2>
+      <p style="text-align: center; font-weight: 700; font-size: 1.15rem;">Pilih permainan seru untuk mengumpulkan bintang ⭐</p>
+
+      <div class="grid-menu">
+        <div class="kartu-menu hijau" onclick="mulaiGame1()">
+          <span class="ikon-menu">👍</span>
+          <h3>Game 1:<br>Pilih Perilaku Baik</h3>
+        </div>
+        <div class="kartu-menu kuning" onclick="mulaiGame2()">
+          <span class="ikon-menu">🗑️</span>
+          <h3>Game 2:<br>Pilah Sampah</h3>
+        </div>
+        <div class="kartu-menu biru" onclick="mulaiGame3()">
+          <span class="ikon-menu">🧹</span>
+          <h3>Game 3:<br>Rumahku Bersih</h3>
+        </div>
+      </div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-menu')">🏠 Menu Utama</button>
+      </div>
+    </section>
+
+    <!-- GAME 1: PILIH PERILAKU BAIK -->
+    <section id="hal-game1" class="halaman">
+      <h2 class="judul-bagian">👍 GAME 1: PILIH PERILAKU BAIK</h2>
+      <p id="petunjukGame1" style="text-align: center; font-size: 1.2rem; font-weight: 800; margin-bottom: 12px;">
+        Klik gambar yang menunjukkan sikap menjaga kebersihan rumah!
+      </p>
+      <div id="wadahGame1" class="pilihan-game-grid"></div>
+      <div class="nav-bawah">
+        <button class="btn-anak btn-kuning" onclick="mulaiGame1()">🔄 Main Lagi</button>
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-game')">⬅️ Pilih Game Lain</button>
+      </div>
+    </section>
+
+    <!-- GAME 2: PILAH SAMPAH -->
+    <section id="hal-game2" class="halaman">
+      <h2 class="judul-bagian">🗑️ GAME 2: PILAH SAMPAH</h2>
+      <p style="text-align: center; font-size: 1.15rem; font-weight: 700;">
+        Masukkan sampah di bawah ini ke tong sampah yang benar!
+      </p>
+
+      <div id="wadahGame2">
+        <div class="area-sampah">
+          <p style="font-weight: 800; color: var(--biru-langit);">Sampah ke-<span id="nomorSampah">1</span> dari 5:</p>
+          <div class="item-sampah-aktif" id="ikonSampah">🍌</div>
+          <h3 id="namaSampah" style="font-size: 1.5rem;">Kulit Pisang</h3>
+        </div>
+
+        <div class="tong-sampah-grid">
+          <div class="tong-sampah tong-organik" onclick="cekSampah('organik')">
+            <div style="font-size: 3.5rem;">🟢🗑️</div>
+            <h3>SAMPAH ORGANIK</h3>
+            <p>(Sisa makanan, daun, kulit buah)</p>
+          </div>
+          <div class="tong-sampah tong-anorganik" onclick="cekSampah('anorganik')">
+            <div style="font-size: 3.5rem;">🟡🗑️</div>
+            <h3>SAMPAH ANORGANIK</h3>
+            <p>(Plastik, kaleng, botol, kertas)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-kuning" onclick="mulaiGame2()">🔄 Main Lagi</button>
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-game')">⬅️ Pilih Game Lain</button>
+      </div>
+    </section>
+
+    <!-- GAME 3: RUMAHKU BERSIH -->
+    <section id="hal-game3" class="halaman">
+      <h2 class="judul-bagian">🧹 GAME 3: RUMAHKU BERSIH</h2>
+      <p style="text-align: center; font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;">
+        Wah, ruang keluarga berantakan! Klik semua benda yang berantakan untuk merapikannya!
+      </p>
+
+      <div class="kamar-berantakan">
+        <div style="font-size: 2.5rem; margin-bottom: 6px;" id="statusKamarIkon">😟🏠</div>
+        <h3 id="statusKamarTeks">Ayo rapikan 4 benda di bawah ini!</h3>
+        <div class="barang-berantakan-grid" id="wadahGame3"></div>
+      </div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-kuning" onclick="mulaiGame3()">🔄 Main Lagi</button>
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-game')">⬅️ Pilih Game Lain</button>
+      </div>
+    </section>
+
+    <!-- 7. KUIS EVALUASI -->
+    <section id="hal-kuis" class="halaman">
+      <h2 class="judul-bagian">🏆 KUIS EVALUASI (10 SOAL)</h2>
+      <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 12px; font-size: 1.1rem;">
+        <span id="nomorSoalKuis">Soal 1 dari 10</span>
+        <span style="color: var(--hijau-tua);">Poin Sementara: <span id="poinKuisSementara">0</span></span>
+      </div>
+
+      <div style="background: #ebf5fb; border-radius: 22px; padding: 20px; border: 3px solid var(--biru-langit);">
+        <div id="gambarSoalKuis" style="font-size: 4rem; text-align: center; margin-bottom: 10px;">🧹</div>
+        <h3 id="teksSoalKuis" style="font-size: 1.35rem; text-align: center; line-height: 1.4;">Pertanyaan kuis muncul di sini</h3>
+      </div>
+
+      <div class="opsi-kuis" id="wadahOpsiKuis"></div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-biru" onclick="bukaHalaman('hal-menu')">🏠 Batal & Ke Menu</button>
+      </div>
+    </section>
+
+    <!-- 8. HALAMAN HASIL BELAJAR -->
+    <section id="hal-hasil" class="halaman" style="text-align: center;">
+      <h2 class="judul-bagian">🎉 HASIL BELAJAR ANAK HEBAT</h2>
+      <div id="bintangHasil" style="font-size: 3.5rem; margin: 10px 0;">⭐⭐⭐</div>
+      <p style="font-weight: 800; font-size: 1.2rem;">Nilai Akhir Kamu:</p>
+      <div class="skor-akhir-besar" id="nilaiAkhirTeks">100</div>
+
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 14px 0;">
+        <div style="background: #eafaf1; border: 3px solid var(--hijau-cerah); padding: 12px 22px; border-radius: 18px; font-weight: 800; font-size: 1.15rem;">
+          ✅ Jawaban Benar: <span id="hasilBenar">0</span>
+        </div>
+        <div style="background: #fdedec; border: 3px solid var(--merah-lembut); padding: 12px 22px; border-radius: 18px; font-weight: 800; font-size: 1.15rem;">
+          ❌ Jawaban Salah: <span id="hasilSalah">0</span>
+        </div>
+      </div>
+
+      <p id="pesanMotivasi" style="font-size: 1.3rem; font-weight: 800; color: var(--biru-langit); margin: 16px auto; max-width: 600px;">
+        Luar biasa! Kamu anak hebat yang peduli kebersihan rumah!
+      </p>
+
+      <div id="statusGoogleSheet" class="status-simpan">Menyimpan hasil belajar...</div>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-kuning" onclick="mulaiKuis()">🔄 Ulangi Kuis</button>
+        <button class="btn-anak btn-hijau" onclick="bukaHalaman('hal-menu')">🏠 Menu Utama</button>
+      </div>
+    </section>
+
+    <!-- 9. PROFIL PEMBUAT & TOMBOL GOOGLE DOCS -->
+    <section id="hal-profil" class="halaman" style="text-align: center;">
+      <h2 class="judul-bagian">👩‍🏫 PROFIL & PANDUAN GURU</h2>
+      <div style="font-size: 4.5rem; margin: 10px 0;">🏫</div>
+      <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Media Pembelajaran Interaktif Kelas 1 SD</h3>
+      <p style="font-size: 1.15rem; font-weight: 700; max-width: 620px; margin: 0 auto 16px; line-height: 1.5;">
+        Mata Pelajaran: <strong>Pendidikan Pancasila</strong><br>
+        Topik: <strong>Menjaga Lingkungan di Rumah</strong><br>
+        Nilai Karakter: Tanggung Jawab, Gotong Royong, Disiplin, Peduli Lingkungan, dan Mandiri.
+      </p>
+
+      <!-- Tombol Menuju Google Docs Materi / Panduan Guru -->
+      <a id="linkGoogleDocs" href="#" target="_blank" rel="noopener noreferrer" class="btn-anak btn-biru">
+        📄 Buka Materi & Panduan Guru (Google Docs)
+      </a>
+
+      <div class="nav-bawah">
+        <button class="btn-anak btn-hijau" onclick="bukaHalaman('hal-menu')">⬅️ Kembali ke Menu Utama</button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- MODAL UMPAN BALIK BENAR / SALAH -->
+  <div id="modalFeedback" class="modal-feedback">
+    <div class="modal-isi">
+      <div id="ikonFeedback" style="font-size: 4.5rem;">🌟</div>
+      <h2 id="judulFeedback" style="font-size: 1.8rem; margin: 8px 0;">Hebat Sekali!</h2>
+      <p id="teksFeedback" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; line-height: 1.4;">Penjelasan</p>
+      <button class="btn-anak btn-hijau" id="btnLanjutFeedback" onclick="tutupFeedback()">Lanjut 👍</button>
+    </div>
+  </div>
+
+  <script>
+    /* =================================================================
+       KONFIGURASI INTEGRASI GOOGLE (GANTI SESUAI DATA ANDA)
+       ================================================================= */
+    const KONFIGURASI_GOOGLE = {
+      GOOGLE_SHEET_ID: "[MASUKKAN ID GOOGLE SPREADSHEET]",
+      GOOGLE_DOCS_URL: "[MASUKKAN LINK GOOGLE DOCS]",
+      GOOGLE_SCRIPT_URL: "[MASUKKAN URL WEB APP GOOGLE APPS SCRIPT]"
+    };
+
+    // Terapkan tautan Google Docs ke tombol profil
+    document.addEventListener("DOMContentLoaded", () => {
+      const btnDocs = document.getElementById("linkGoogleDocs");
+      if (KONFIGURASI_GOOGLE.GOOGLE_DOCS_URL.startsWith("http")) {
+        btnDocs.href = KONFIGURASI_GOOGLE.GOOGLE_DOCS_URL;
+      } else {
+        btnDocs.onclick = (e) => {
+          e.preventDefault();
+          alert("Tautan Google Docs belum diatur oleh guru pada KONFIGURASI_GOOGLE.");
+        };
+      }
+    });
+
+    /* =================================================================
+       SISTEM SUARA EFEK SINTESIS (TANPA FILE MP3 EKSTERNAL)
+       ================================================================= */
+    let suaraAktif = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function mainkanNada(frekuensi, durasi, tipe = 'sine') {
+      if (!suaraAktif) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = tipe;
+      osc.frequency.setValueAtTime(frekuensi, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durasi);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + durasi);
+    }
+
+    function suaraKlik() { mainkanNada(520, 0.08, 'triangle'); }
+    function suaraBenar() {
+      mainkanNada(523.25, 0.12, 'sine');
+      setTimeout(() => mainkanNada(659.25, 0.12, 'sine'), 100);
+      setTimeout(() => mainkanNada(783.99, 0.25, 'sine'), 200);
+    }
+    function suaraSalah() {
+      mainkanNada(250, 0.18, 'sawtooth');
+      setTimeout(() => mainkanNada(190, 0.25, 'sawtooth'), 160);
+    }
+
+    function toggleSuara() {
+      suaraAktif = !suaraAktif;
+      const btn = document.getElementById("btnSuara");
+      btn.textContent = suaraAktif ? "🔊" : "🔇";
+      btn.classList.toggle("off", !suaraAktif);
+      if (suaraAktif) suaraKlik();
+    }
+
+    /* =================================================================
+       NAVIGASI HALAMAN & POIN BINTANG
+       ================================================================= */
+    let totalBintang = 0;
+    function tambahBintang(jumlah) {
+      totalBintang += jumlah;
+      document.getElementById("totalBintang").textContent = totalBintang;
+    }
+
+    function bukaHalaman(idHalaman) {
+      suaraKlik();
+      document.querySelectorAll(".halaman").forEach(el => el.classList.remove("aktif"));
+      document.getElementById(idHalaman).classList.add("aktif");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiPetualangan() {
+      suaraBenar();
+      bukaHalaman("hal-menu");
+    }
+
+    /* =================================================================
+       MODAL UMPAN BALIK
+       ================================================================= */
+    let aksiSetelahFeedback = null;
+    function tampilkanFeedback(benar, judul, pesan, callback = null) {
+      if (benar) suaraBenar(); else suaraSalah();
+      document.getElementById("ikonFeedback").textContent = benar ? "🌟😄" : "🤔💡";
+      document.getElementById("judulFeedback").textContent = judul;
+      document.getElementById("judulFeedback").style.color = benar ? "var(--hijau-tua)" : "var(--merah-lembut)";
+      document.getElementById("teksFeedback").textContent = pesan;
+      aksiSetelahFeedback = callback;
+      document.getElementById("modalFeedback").style.display = "flex";
+    }
+
+    function tutupFeedback() {
+      suaraKlik();
+      document.getElementById("modalFeedback").style.display = "none";
+      if (aksiSetelahFeedback) {
+        const cb = aksiSetelahFeedback;
+        aksiSetelahFeedback = null;
+        cb();
+      }
+    }
+
+    /* =================================================================
+       DATA & LOGIKA MATERI PEMBELAJARAN
+       ================================================================= */
+    const dataMateri = [
+      {
+        ikon: "🏡✨",
+        judul: "1. Apa itu Lingkungan Rumah Bersih?",
+        teks: "Rumah yang bersih adalah rumah yang bebas dari sampah, debu, dan bau tidak sedap. Barang-barang tersusun rapi pada tempatnya.",
+        nilai: "Nilai Pancasila: Peduli Lingkungan"
+      },
+      {
+        ikon: "💖😊",
+        judul: "2. Manfaat Menjaga Kebersihan Rumah",
+        teks: "Rumah bersih membuat kita sehat, nyaman bermain, terhindar dari nyamuk dan kuman penyakit, serta hati menjadi senang!",
+        nilai: "Nilai Pancasila: Disiplin"
+      },
+      {
+        ikon: "🧹🗑️",
+        judul: "3. Menyapu Lantai & Membuang Sampah",
+        teks: "Ayo sapu lantai yang kotor agar bebas debu. Selalu buang sampah ke tempat sampah sesuai jenisnya.",
+        nilai: "Nilai Pancasila: Tanggung Jawab"
+      },
+      {
+        ikon: "🛏️🧸",
+        judul: "4. Merapikan Tempat Tidur & Mainan",
+        teks: "Setelah bangun tidur, rapikan bantal dan selimut. Setelah selesai bermain, kembalikan mainan ke kotak mainan.",
+        nilai: "Nilai Pancasila: Mandiri"
+      },
+      {
+        ikon: "🌿👨‍👩‍👧‍👦",
+        judul: "5. Membersihkan Halaman & Membantu Orang Tua",
+        teks: "Bantu ayah dan ibu menyiram tanaman atau mencabut rumput di halaman. Bekerja sama membuat pekerjaan cepat selesai!",
+        nilai: "Nilai Pancasila: Gotong Royong"
+      },
+      {
+        ikon: "🦟🤒",
+        judul: "6. Akibat Tidak Menjaga Kebersihan",
+        teks: "Jika rumah kotor dan banyak sampah, lalat dan nyamuk akan datang. Kita bisa mudah sakit perut atau demam.",
+        nilai: "Ingat: Kebersihan Pangkal Kesehatan"
+      },
+      {
+        ikon: "🌟🏅",
+        judul: "7. Sikap Tanggung Jawab Anak Hebat",
+        teks: "Menjaga kebersihan rumah adalah tugas semua anggota keluarga, termasuk anak kelas 1 SD yang hebat seperti kamu!",
+        nilai: "Nilai Pancasila: Tanggung Jawab & Gotong Royong"
+      }
+    ];
+
+    let indeksMateri = 0;
+    function bukaMateri(idx) {
+      indeksMateri = idx;
+      bukaHalaman("hal-materi");
+      renderMateri();
+    }
+
+    function renderMateri() {
+      const m = dataMateri[indeksMateri];
+      document.getElementById("wadahMateri").innerHTML = `
+        <div class="gambar-materi">${m.ikon}</div>
+        <h3 style="font-size: 1.5rem; color: var(--hijau-tua);">${m.judul}</h3>
+        <p class="teks-materi">${m.teks}</p>
+        <span class="nilai-pancasila">${m.nilai}</span>
+      `;
+      document.getElementById("indikatorMateri").textContent = `${indeksMateri + 1} / ${dataMateri.length}`;
+      document.getElementById("btnPrevMateri").style.visibility = indeksMateri === 0 ? "hidden" : "visible";
+      document.getElementById("btnNextMateri").textContent = indeksMateri === dataMateri.length - 1 ? "Selesai & Bermain 🎮" : "Selanjutnya ➡️";
+    }
+
+    function geserMateri(arah) {
+      if (arah === 1 && indeksMateri === dataMateri.length - 1) {
+        tambahBintang(2);
+        tampilkanFeedback(true, "Materi Selesai! +2 ⭐", "Kamu sudah membaca semua materi dengan hebat! Sekarang ayo bermain!", () => bukaHalaman("hal-game"));
+        return;
+      }
+      indeksMateri += arah;
+      suaraKlik();
+      renderMateri();
+    }
+
+    /* =================================================================
+       GAME 1: PILIH PERILAKU BAIK
+       ================================================================= */
+    const soalGame1 = [
+      {
+        tanya: "Manakah perilaku menjaga kebersihan ruang tamu?",
+        opsi: [
+          { ikon: "🧹😊", teks: "Menyapu lantai hingga bersih", benar: true, info: "Betul! Menyapu lantai membuat rumah bersih dan nyaman." },
+          { ikon: "🍿🛋️", teks: "Membuang bungkus jajanan di sofa", benar: false, info: "Kurang tepat. Bungkus jajanan harus dibuang ke tempat sampah." }
+        ]
+      },
+      {
+        tanya: "Apa yang harus dilakukan setelah bangun tidur?",
+        opsi: [
+          { ikon: "🛏️✨", teks: "Merapikan bantal dan selimut", benar: true, info: "Hebat! Merapikan tempat tidur adalah sikap anak mandiri." },
+          { ikon: "🏃‍♂️💨", teks: "Langsung lari bermain tanpa merapikan kasur", benar: false, info: "Yuk, biasakan merapikan tempat tidur sendiri setelah bangun!" }
+        ]
+      },
+      {
+        tanya: "Bagaimana sikap gotong royong di rumah?",
+        opsi: [
+          { ikon: "📺😴", teks: "Menonton TV saat ibu membersihkan rumah", benar: false, info: "Sebaiknya kita ikut membantu orang tua membersihkan rumah." },
+          { ikon: "🌱👨‍👩‍👧", teks: "Membantu ayah dan ibu membersihkan halaman", benar: true, info: "Luar biasa! Membantu orang tua adalah contoh gotong royong." }
+        ]
+      }
+    ];
+    let rondeGame1 = 0;
+
+    function mulaiGame1() {
+      rondeGame1 = 0;
+      bukaHalaman("hal-game1");
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const s = soalGame1[rondeGame1];
+      document.getElementById("petunjukGame1").textContent = `Ronde ${rondeGame1 + 1}/3: ${s.tanya}`;
+      const wadah = document.getElementById("wadahGame1");
+      wadah.innerHTML = "";
+      s.opsi.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "kotak-pilihan-gambar";
+        div.innerHTML = `<span class="emoji-besar">${item.ikon}</span><p>${item.teks}</p>`;
+        div.onclick = () => {
+          if (item.benar) {
+            tambahBintang(1);
+            if (rondeGame1 < soalGame1.length - 1) {
+              tampilkanFeedback(true, "Benar! +1 ⭐", item.info, () => { rondeGame1++; renderGame1(); });
+            } else {
+              tampilkanFeedback(true, "Menang Game 1! +1 ⭐", "Hebat! Kamu sudah bisa memilih semua perilaku baik!", () => bukaHalaman("hal-game"));
+            }
+          } else {
+            tampilkanFeedback(false, "Coba Lagi Yuk!", item.info);
+          }
+        };
+        wadah.appendChild(div);
+      });
+    }
+
+    /* =================================================================
+       GAME 2: PILAH SAMPAH
+       ================================================================= */
+    const daftarSampah = [
+      { ikon: "🍌", nama: "Kulit Pisang", jenis: "organik", info: "Kulit pisang berasal dari buah sehingga termasuk sampah organik." },
+      { ikon: "🧴", nama: "Botol Plastik Bekas", jenis: "anorganik", info: "Botol plastik tidak mudah membusuk, termasuk sampah anorganik." },
+      { ikon: "🍂", nama: "Daun Kering Halaman", jenis: "organik", info: "Daun kering berasal dari tumbuhan, termasuk sampah organik." },
+      { ikon: "🥫", nama: "Kaleng Minuman", jenis: "anorganik", info: "Kaleng terbuat dari logam, masuk ke tong anorganik." },
+      { ikon: "🍎", nama: "Sisa Potongan Apel", jenis: "organik", info: "Sisa makanan termasuk sampah organik yang bisa menjadi pupuk kompos." }
+    ];
+    let idxSampah = 0;
+
+    function mulaiGame2() {
+      idxSampah = 0;
+      bukaHalaman("hal-game2");
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const item = daftarSampah[idxSampah];
+      document.getElementById("nomorSampah").textContent = idxSampah + 1;
+      document.getElementById("ikonSampah").textContent = item.ikon;
+      document.getElementById("namaSampah").textContent = item.nama;
+    }
+
+    function cekSampah(pilihan) {
+      const item = daftarSampah[idxSampah];
+      if (pilihan === item.jenis) {
+        tambahBintang(1);
+        if (idxSampah < daftarSampah.length - 1) {
+          tampilkanFeedback(true, "Tepat Sekali! +1 ⭐", item.info, () => { idxSampah++; renderGame2(); });
+        } else {
+          tampilkanFeedback(true, "Juara Pilah Sampah! +1 ⭐", "Semua sampah berhasil kamu pilah dengan benar!", () => bukaHalaman("hal-game"));
+        }
+      } else {
+        tampilkanFeedback(false, "Ups, Salah Tong!", `${item.nama} bukan sampah ${pilihan}. ${item.info}`);
+      }
+    }
+
+    /* =================================================================
+       GAME 3: RUMAHKU BERSIH
+       ================================================================= */
+    const bendaBerantakan = [
+      { ikonKotor: "🧸", namaKotor: "Boneka di Lantai", ikonRapi: "📦", namaRapi: "Disimpan di Kotak Mainan" },
+      { ikonKotor: "🍌", namaKotor: "Kulit Buah di Meja", ikonRapi: "🗑️", namaRapi: "Dibuang ke Tempat Sampah" },
+      { ikonKotor: "📚", namaKotor: "Buku Berserakan", ikonRapi: "🗄️", namaRapi: "Disusun Rapi di Rak Buku" },
+      { ikonKotor: "👟", namaKotor: "Sepatu Terbalik", ikonRapi: "👞", namaRapi: "Ditaruh di Rak Sepatu" }
+    ];
+    let jumlahRapi = 0;
+
+    function mulaiGame3() {
+      jumlahRapi = 0;
+      bukaHalaman("hal-game3");
+      document.getElementById("statusKamarIkon").textContent = "😟🏠";
+      document.getElementById("statusKamarTeks").textContent = "Klik semua benda yang berantakan untuk merapikannya!";
+      const wadah = document.getElementById("wadahGame3");
+      wadah.innerHTML = "";
+
+      bendaBerantakan.forEach((benda) => {
+        const kartu = document.createElement("div");
+        kartu.className = "item-kamar";
+        kartu.innerHTML = `<div style="font-size:3rem;">${benda.ikonKotor}</div><div>${benda.namaKotor}</div>`;
+        kartu.onclick = () => {
+          suaraBenar();
+          kartu.classList.add("rapi");
+          kartu.innerHTML = `<div style="font-size:3rem;">${benda.ikonRapi}</div><div>✅ ${benda.namaRapi}</div>`;
+          jumlahRapi++;
+          if (jumlahRapi === bendaBerantakan.length) {
+            tambahBintang(3);
+            document.getElementById("statusKamarIkon").textContent = "😄✨🏡✨😄";
+            document.getElementById("statusKamarTeks").textContent = "Hore! Rumah sudah bersih dan rapi!";
+            setTimeout(() => {
+              tampilkanFeedback(true, "Rumah Bersih! +3 ⭐", "Kamu anak yang rajin dan bertanggung jawab merapikan rumah!", () => bukaHalaman("hal-game"));
+            }, 400);
+          }
+        };
+        wadah.appendChild(kartu);
+      });
+    }
+
+    /* =================================================================
+       KUIS EVALUASI (10 SOAL PILIHAN GANDA)
+       ================================================================= */
+    const bankSoalKuis = [
+      {
+        gambar: "🏡",
+        tanya: "Lingkungan rumah yang bersih membuat kita merasa...",
+        opsi: ["Nyaman dan sehat", "Sakit dan sedih", "Takut dan gelisah"],
+        jawaban: 0,
+        penjelasan: "Rumah yang bersih udaranya segar sehingga membuat kita nyaman dan sehat."
+      },
+      {
+        gambar: "🗑️",
+        tanya: "Di mana kita harus membuang sampah bungkus makanan?",
+        opsi: ["Di bawah kolong meja", "Di tempat sampah", "Di halaman tetangga"],
+        jawaban: 1,
+        penjelasan: "Membuang sampah di tempat sampah menjaga rumah tetap bersih dan bebas lalat."
+      },
+      {
+        gambar: "🧹",
+        tanya: "Alat yang digunakan untuk membersihkan debu di lantai adalah...",
+        opsi: ["Sapu", "Sendok", "Bantal"],
+        jawaban: 0,
+        penjelasan: "Sapu digunakan untuk menyapu debu dan kotoran di lantai rumah."
+      },
+      {
+        gambar: "🛏️",
+        tanya: "Setelah bangun pagi, sikap mandiri yang baik adalah...",
+        opsi: ["Membiarkan selimut berantakan", "Merapikan tempat tidur sendiri", "Menyuruh adik merapikannya"],
+        jawaban: 1,
+        penjelasan: "Merapikan tempat tidur sendiri melatih sikap mandiri dan disiplin."
+      },
+      {
+        gambar: "🦟",
+        tanya: "Apa akibat jika sampah dibiarkan menumpuk di rumah?",
+        opsi: ["Rumah menjadi wangi", "Mengundang lalat dan nyamuk", "Rumah terlihat indah"],
+        jawaban: 1,
+        penjelasan: "Sampah yang menumpuk menjadi sarang kuman, lalat, dan nyamuk pembawa penyakit."
+      },
+      {
+        gambar: "👨‍👩‍👧‍👦",
+        tanya: "Membersihkan rumah bersama ayah, ibu, dan kakak mencerminkan sikap...",
+        opsi: ["Gotong royong", "Malas-malasan", "Marah-marah"],
+        jawaban: 0,
+        penjelasan: "Bekerja sama membersihkan rumah bersama keluarga adalah wujud gotong royong."
+      },
+      {
+        gambar: "🧸",
+        tanya: "Setelah selesai bermain boneka dan mobil-mobilan, sebaiknya kita...",
+        opsi: ["Meninggalkannya di lantai", "Merapikannya ke kotak mainan", "Melemparnya ke kasur"],
+        jawaban: 1,
+        penjelasan: "Merapikan mainan kembali membuat rumah rapi dan tidak membuat orang tersandung."
+      },
+      {
+        gambar: "🍌",
+        tanya: "Kulit pisang dan daun kering termasuk jenis sampah...",
+        opsi: ["Organik", "Plastik", "Logam"],
+        jawaban: 0,
+        penjelasan: "Sampah dari sisa buah dan tumbuhan disebut sampah organik."
+      },
+      {
+        gambar: "🌱",
+        tanya: "Kegiatan menjaga kebersihan di halaman rumah adalah...",
+        opsi: ["Mencabut rumput liar dan menyapu daun", "Mencoret-coret tembok pagar", "Membuang plastik di selokan"],
+        jawaban: 0,
+        penjelasan: "Menyapu daun kering dan mencabut rumput membuat halaman rumah asri."
+      },
+      {
+        gambar: "💖",
+        tanya: "Siapa yang bertanggung jawab menjaga kebersihan rumah?",
+        opsi: ["Hanya ibu saja", "Semua anggota keluarga", "Hanya ayah saja"],
+        jawaban: 1,
+        penjelasan: "Semua anggota keluarga termasuk anak-anak wajib menjaga kebersihan rumah."
+      }
+    ];
+
+    let idxKuis = 0;
+    let jumlahBenar = 0;
+    let jumlahSalah = 0;
+
+    function mulaiKuis() {
+      idxKuis = 0;
+      jumlahBenar = 0;
+      jumlahSalah = 0;
+      bukaHalaman("hal-kuis");
+      renderSoalKuis();
+    }
+
+    function renderSoalKuis() {
+      const soal = bankSoalKuis[idxKuis];
+      document.getElementById("nomorSoalKuis").textContent = `Soal ${idxKuis + 1} dari ${bankSoalKuis.length}`;
+      document.getElementById("poinKuisSementara").textContent = jumlahBenar * 10;
+      document.getElementById("gambarSoalKuis").textContent = soal.gambar;
+      document.getElementById("teksSoalKuis").textContent = soal.tanya;
+
+      const wadah = document.getElementById("wadahOpsiKuis");
+      wadah.innerHTML = "";
+      const huruf = ["A", "B", "C"];
+
+      soal.opsi.forEach((teksOpsi, i) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-opsi";
+        btn.innerHTML = `<span class="huruf-opsi">${huruf[i]}</span> <span>${teksOpsi}</span>`;
+        btn.onclick = () => jawabKuis(i);
+        wadah.appendChild(btn);
+      });
+    }
+
+    function jawabKuis(pilihanIdx) {
+      const soal = bankSoalKuis[idxKuis];
+      const isBenar = pilihanIdx === soal.jawaban;
+
+      if (isBenar) {
+        jumlahBenar++;
+        tambahBintang(1);
+        tampilkanFeedback(true, "Jawaban Benar! (+10 Poin)", soal.penjelasan, lanjutSoalKuis);
+      } else {
+        jumlahSalah++;
+        tampilkanFeedback(false, "Belum Tepat, Ayo Belajar!", soal.penjelasan, lanjutSoalKuis);
+      }
+    }
+
+    function lanjutSoalKuis() {
+      if (idxKuis < bankSoalKuis.length - 1) {
+        idxKuis++;
+        renderSoalKuis();
+      } else {
+        tampilkanHalamanHasil();
+      }
+    }
+
+    /* =================================================================
+       HALAMAN HASIL & KIRIM KE GOOGLE SPREADSHEET
+       ================================================================= */
+    function tampilkanHalamanHasil() {
+      bukaHalaman("hal-hasil");
+      const nilaiAkhir = jumlahBenar * 10;
+      document.getElementById("nilaiAkhirTeks").textContent = nilaiAkhir;
+      document.getElementById("hasilBenar").textContent = jumlahBenar;
+      document.getElementById("hasilSalah").textContent = jumlahSalah;
+
+      let bintang = "⭐";
+      let motivasi = "Terus semangat belajar ya, Nak! Kamu pasti bisa lebih hebat lagi!";
+      if (nilaiAkhir >= 80) {
+        bintang = "⭐⭐⭐";
+        motivasi = "LUAR BIASA! Kamu Anak Hebat Pancasila yang sangat peduli kebersihan rumah!";
+      } else if (nilaiAkhir >= 60) {
+        bintang = "⭐⭐";
+        motivasi = "BAGUS SEKALI! Ayo baca materi lagi supaya nilaimu menjadi 100!";
+      }
+
+      document.getElementById("bintangHasil").textContent = bintang;
+      document.getElementById("pesanMotivasi").textContent = motivasi;
+
+      kirimKeGoogleSheets(jumlahBenar, jumlahSalah, nilaiAkhir);
+    }
+
+    function kirimKeGoogleSheets(benar, salah, nilai) {
+      const statusEl = document.getElementById("statusGoogleSheet");
+      const url = KONFIGURASI_GOOGLE.GOOGLE_SCRIPT_URL;
+
+      if (!url || !url.startsWith("http")) {
+        statusEl.textContent = "ℹ️ Mode Latihan (Hasil kuis tampil di layar).";
+        return;
+      }
+
+      statusEl.textContent = "⏳ Menyimpan nilai ke catatan guru...";
+
+      const payload = {
+        sheetId: KONFIGURASI_GOOGLE.GOOGLE_SHEET_ID,
+        tanggal: new Date().toLocaleString("id-ID"),
+        benar: benar,
+        salah: salah,
+        nilai: nilai
+      };
+
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.textContent = "✅ Nilai berhasil dicatat ke Google Spreadsheet guru!";
+      })
+      .catch(() => {
+        statusEl.textContent = "⚠️ Gagal terhubung ke internet, namun nilaimu sudah tampil di atas.";
+      });
+    }
+  </script>
+</body>
+</html>
